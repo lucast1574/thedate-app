@@ -345,5 +345,61 @@
   "m232": "View attachment",
   "m233": "View older messages",
   "m234": "See more payments",
-  "m235": "I verified that I received this amount."
+  "m235": "I verified that I received this amount.",
+  "m236": "New message",
+  "m237": "Back to conversations",
+  "m238": "We couldn't find any guests with that name or number.",
+  "m239": "WhatsApp messages for this event will appear here. Select New message to start a chat.",
+  "m240": "Open a chat or start a conversation with any guest at this event.",
+  "m241": "Group sends",
+  "m242": "Send to all",
+  "m243": "Send history",
+  "m244": "Announce the date change",
+  "m245": "We couldn't load group sends.",
+  "m246": "Loading sends…",
+  "m247": "No group sends yet.",
+  "m248": "You can check the status of each group send here.",
+  "m249": "This will go to {v0} guests in private WhatsApp chats.",
+  "@m249": {
+    "placeholders": {
+      "v0": {
+        "type": "String"
+      }
+    }
+  },
+  "m250": "Each notice includes the guest's personal invitation link.",
+  "m251": "WhatsApp message",
+  "m252": "No guests have received the invitation yet.",
+  "m253": "This notice is already in the send history.",
+  "m254": "Preparing to send…",
+  "m255": "Confirm send",
+  "m256": "{v0} queued · {v1} sent · {v2} failed · {v3} to verify",
+  "@m256": {
+    "placeholders": {
+      "v0": {
+        "type": "String"
+      },
+      "v1": {
+        "type": "String"
+      },
+      "v2": {
+        "type": "String"
+      },
+      "v3": {
+        "type": "String"
+      }
+    }
+  },
+  "m257": "WhatsApp rejected the message. You can try again.",
+  "m258": "Check the message and its recipients.",
+  "m259": "The date changed. Check the event before sending the notice.",
+  "m260": "We couldn't look up the group send.",
+  "m261": "The recipient list changed. Review it before sending.",
+  "m262": "We couldn't prepare the group send.",
+  "m263": "Save without notifying guests",
+  "m264": "Save and prepare notice",
+  "m265": "Previous date",
+  "m266": "New date",
+  "m267": "Share the date and invitation",
+  "m268": "Current date"
 }

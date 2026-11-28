@@ -345,5 +345,61 @@
   "m232": "Ver anexo",
   "m233": "Ver mensagens anteriores",
   "m234": "Ver mais pagamentos",
-  "m235": "Verifiquei que recebi este valor."
+  "m235": "Verifiquei que recebi este valor.",
+  "m236": "Nova mensagem",
+  "m237": "Voltar às conversas",
+  "m238": "Não encontramos convidados com esse nome ou telefone.",
+  "m239": "As mensagens do WhatsApp deste evento aparecerão aqui. Selecione Nova mensagem para iniciar uma conversa.",
+  "m240": "Abra uma conversa ou escreva para qualquer convidado deste evento.",
+  "m241": "Envios em massa",
+  "m242": "Enviar para todos",
+  "m243": "Histórico de envios",
+  "m244": "Avisar sobre a mudança de data",
+  "m245": "Não conseguimos carregar os envios em massa.",
+  "m246": "Carregando envios…",
+  "m247": "Ainda não há envios em massa.",
+  "m248": "Aqui você pode verificar o status de cada envio aos convidados.",
+  "m249": "A mensagem será enviada a {v0} convidados em conversas privadas no WhatsApp.",
+  "@m249": {
+    "placeholders": {
+      "v0": {
+        "type": "String"
+      }
+    }
+  },
+  "m250": "Cada aviso inclui o link pessoal do convite.",
+  "m251": "Mensagem do WhatsApp",
+  "m252": "Nenhum convidado recebeu o convite ainda.",
+  "m253": "Este aviso já está no histórico de envios.",
+  "m254": "Preparando envio…",
+  "m255": "Confirmar envio",
+  "m256": "{v0} na fila · {v1} enviados · {v2} com falha · {v3} a verificar",
+  "@m256": {
+    "placeholders": {
+      "v0": {
+        "type": "String"
+      },
+      "v1": {
+        "type": "String"
+      },
+      "v2": {
+        "type": "String"
+      },
+      "v3": {
+        "type": "String"
+      }
+    }
+  },
+  "m257": "O WhatsApp recusou o envio. Você pode tentar novamente.",
+  "m258": "Confira a mensagem e os destinatários.",
+  "m259": "A data mudou. Confira o evento antes de enviar o aviso.",
+  "m260": "Não conseguimos consultar o envio em massa.",
+  "m261": "A lista de destinatários mudou. Confira antes de enviar.",
+  "m262": "Não conseguimos preparar o envio em massa.",
+  "m263": "Salvar sem avisar os convidados",
+  "m264": "Salvar e preparar aviso",
+  "m265": "Data anterior",
+  "m266": "Nova data",
+  "m267": "Compartilhar data e convite",
+  "m268": "Data atual"
 }

@@ -5,13 +5,20 @@ import 'models.dart';
 
 bool _zonesReady = false;
 
-DateTime eventLocalTime(Celebration event, DateTime instant) {
+DateTime eventLocalTime(
+  Celebration event,
+  DateTime instant, {
+  String? timeZone,
+}) {
   if (!_zonesReady) {
     database.initializeTimeZones();
     _zonesReady = true;
   }
   try {
-    return tz.TZDateTime.from(instant, tz.getLocation(event.timeZone));
+    return tz.TZDateTime.from(
+      instant,
+      tz.getLocation(timeZone ?? event.timeZone),
+    );
   } on tz.LocationNotFoundException {
     return instant.toUtc();
   }

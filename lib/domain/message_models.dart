@@ -55,17 +55,58 @@ class GuestMessage {
 }
 
 class GuestConversation {
-  const GuestConversation(this.guestId, this.last, this.unread, this.pending);
+  const GuestConversation(
+    this.guestId,
+    this.last,
+    this.unread,
+    this.pending, [
+    this.hasIncoming,
+  ]);
 
   final String guestId;
   final GuestMessage last;
   final bool unread, pending;
+  final bool? hasIncoming;
+  bool get receivedMessage => hasIncoming ?? last.incoming;
 
   factory GuestConversation.fromJson(JsonMap json) => GuestConversation(
     json['guestId'] as String,
     GuestMessage.fromJson(json['last'] as JsonMap),
     json['unread'] == true,
     json['pending'] == true,
+    json['hasIncoming'] as bool?,
+  );
+}
+
+class MessageCampaign {
+  const MessageCampaign(
+    this.id,
+    this.kind,
+    this.text,
+    this.createdAt,
+    this.revision,
+    this.queued,
+    this.sent,
+    this.failed,
+    this.uncertain,
+  );
+
+  final String id, kind, text;
+  final DateTime? createdAt;
+  final int? revision;
+  final int queued, sent, failed, uncertain;
+
+  factory MessageCampaign.fromJson(JsonMap json) => MessageCampaign(
+    json['id'] as String,
+    json['kind'] as String? ?? 'broadcast',
+    json['text'] as String,
+    DateTime.tryParse(json['createdAt'] as String? ?? ''),
+    (json['revision'] as num?)?.toInt(),
+    ((json['pending'] as num?) ?? 0).toInt() +
+        ((json['sending'] as num?) ?? 0).toInt(),
+    ((json['sent'] as num?) ?? 0).toInt(),
+    ((json['failed'] as num?) ?? 0).toInt(),
+    ((json['uncertain'] as num?) ?? 0).toInt(),
   );
 }
 

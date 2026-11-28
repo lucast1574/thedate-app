@@ -32,6 +32,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   int unread = 0;
   bool checkingUnread = false;
   final messageQueries = <String, String>{};
+  final messageDrafts = <String, Map<String, String>>{};
   @override
   void initState() {
     super.initState();
@@ -156,6 +157,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                         model: model,
                         event: event,
                         initialQuery: messageQueries[event.id] ?? '',
+                        drafts: messageDrafts.putIfAbsent(event.id, () => {}),
                         onQueryChanged: (query) =>
                             messageQueries[event.id] = query,
                         canPay:

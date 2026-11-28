@@ -22,6 +22,7 @@ class _InboxFixture extends EventsRepository {
     'iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAE0lEQVR4nGP8//8/AwwwwVl4OQCWbgMF7ZjH1AAAAABJRU5ErkJggg==',
   );
   static Map<String, dynamic>? postedPayment;
+  static Map<String, dynamic>? postedCampaign;
   static const message = {
     'id': 'receipt',
     'direction': 'in',
@@ -57,6 +58,17 @@ class _InboxFixture extends EventsRepository {
       data = [
         {'guestId': 'guest', 'last': message, 'unread': true, 'pending': true},
       ];
+    }
+    if (path.endsWith('/conversations/new-guest') && request.method == 'GET') {
+      data = {'messages': <Object>[], 'hasMore': false};
+    }
+    if (path.endsWith('/message-campaigns')) {
+      if (request.method == 'POST') {
+        postedCampaign = jsonDecode(request.body) as Map<String, dynamic>;
+        data = {'id': 'send', 'text': postedCampaign!['text'], 'pending': 2};
+      } else {
+        data = <Object>[];
+      }
     }
     if (path.endsWith('/conversations/guest') && request.method == 'GET') {
       data = {
@@ -104,6 +116,14 @@ class _InboxFixture extends EventsRepository {
       response: 'going',
       seats: 1,
       attendingSeats: 1,
+    ),
+    Guest(
+      id: 'new-guest',
+      name: 'Tomás León',
+      phone: '+573001234567',
+      response: 'pending',
+      seats: 1,
+      attendingSeats: 0,
     ),
   ], []);
 }
@@ -167,6 +187,7 @@ void main() {
         tester.widget<EditableText>(editable(search)).controller.text,
         '999998888',
       );
+      await tester.ensureVisible(find.text('Sofía Rivera'));
       await tester.tap(find.text('Sofía Rivera'));
       await tester.pumpAndSettle();
       await tester.enterText(editable(draft), 'Te confirmo en unos minutos');
@@ -225,6 +246,72 @@ void main() {
       TargetPlatform.android,
     }),
   );
+
+  testWidgets(
+    'starts a chat with a guest without messages and keeps the draft on return',
+    (tester) async {
+      await setup(tester, width: 320);
+      expect(find.text('Tomás León'), findsNothing);
+      Future<void> pick() async {
+        await tester.tap(find.text('Nuevo mensaje'));
+        await tester.pumpAndSettle();
+        await tester.enterText(editable(search), '300-123');
+        await tester.tapAt(const Offset(8, 152));
+        await tester.pumpAndSettle();
+        expect(tester.testTextInput.isVisible, isFalse);
+        expect(
+          tester.widget<EditableText>(editable(search)).controller.text,
+          '300-123',
+        );
+        await tester.tap(find.text('Tomás León'));
+        await tester.pumpAndSettle();
+      }
+
+      await pick();
+      await tester.enterText(editable(draft), 'Hola, Tomás');
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      await pick();
+      expect(
+        tester.widget<EditableText>(editable(draft)).controller.text,
+        'Hola, Tomás',
+      );
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+    variant: TargetPlatformVariant({
+      TargetPlatform.iOS,
+      TargetPlatform.android,
+    }),
+  );
+
+  testWidgets('confirms the scope before queuing a group send', (tester) async {
+    _InboxFixture.postedCampaign = null;
+    await setup(tester);
+    await tester.tap(find.text('Envíos grupales'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Enviar a todos'));
+    await tester.pumpAndSettle();
+    expect(find.text('Celebración de Lucía'), findsOneWidget);
+    expect(
+      find.text('Se enviará por WhatsApp en chats privados a 2 invitados.'),
+      findsOneWidget,
+    );
+    expect(_InboxFixture.postedCampaign, isNull);
+    await tester.enterText(
+      find.byType(EditableText),
+      'Actualizamos la hora de llegada',
+    );
+    await tester.pump();
+    await tester.ensureVisible(find.text('Confirmar envío'));
+    await tester.tap(find.text('Confirmar envío'));
+    await tester.pumpAndSettle();
+    expect(_InboxFixture.postedCampaign?['expected'], 2);
+    expect(_InboxFixture.postedCampaign?['kind'], 'broadcast');
+    expect(find.text('Actualizamos la hora de llegada'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
 
   testWidgets(
     'payment tools are exposed only in The Date and preserve the receipt on save',

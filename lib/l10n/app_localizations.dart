@@ -1515,6 +1515,204 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Verifiqué que recibí este importe.'**
   String get m235;
+
+  /// No description provided for @m236.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo mensaje'**
+  String get m236;
+
+  /// No description provided for @m237.
+  ///
+  /// In es, this message translates to:
+  /// **'Volver a conversaciones'**
+  String get m237;
+
+  /// No description provided for @m238.
+  ///
+  /// In es, this message translates to:
+  /// **'No encontramos invitados con ese nombre o teléfono.'**
+  String get m238;
+
+  /// No description provided for @m239.
+  ///
+  /// In es, this message translates to:
+  /// **'Los mensajes de WhatsApp de este evento aparecerán aquí. Puedes iniciar un chat desde Nuevo mensaje.'**
+  String get m239;
+
+  /// No description provided for @m240.
+  ///
+  /// In es, this message translates to:
+  /// **'Abre un chat o inicia un mensaje con cualquier invitado de este evento.'**
+  String get m240;
+
+  /// No description provided for @m241.
+  ///
+  /// In es, this message translates to:
+  /// **'Envíos grupales'**
+  String get m241;
+
+  /// No description provided for @m242.
+  ///
+  /// In es, this message translates to:
+  /// **'Enviar a todos'**
+  String get m242;
+
+  /// No description provided for @m243.
+  ///
+  /// In es, this message translates to:
+  /// **'Historial de envíos'**
+  String get m243;
+
+  /// No description provided for @m244.
+  ///
+  /// In es, this message translates to:
+  /// **'Avisar el cambio de fecha'**
+  String get m244;
+
+  /// No description provided for @m245.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos cargar los envíos grupales.'**
+  String get m245;
+
+  /// No description provided for @m246.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargando envíos…'**
+  String get m246;
+
+  /// No description provided for @m247.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no hay envíos grupales.'**
+  String get m247;
+
+  /// No description provided for @m248.
+  ///
+  /// In es, this message translates to:
+  /// **'Aquí puedes revisar el estado de cada envío a invitados.'**
+  String get m248;
+
+  /// No description provided for @m249.
+  ///
+  /// In es, this message translates to:
+  /// **'Se enviará por WhatsApp en chats privados a {v0} invitados.'**
+  String m249(String v0);
+
+  /// No description provided for @m250.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada aviso incluye el enlace personal de la invitación.'**
+  String get m250;
+
+  /// No description provided for @m251.
+  ///
+  /// In es, this message translates to:
+  /// **'Mensaje de WhatsApp'**
+  String get m251;
+
+  /// No description provided for @m252.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía nadie recibió la invitación.'**
+  String get m252;
+
+  /// No description provided for @m253.
+  ///
+  /// In es, this message translates to:
+  /// **'Este aviso ya está en el historial de envíos.'**
+  String get m253;
+
+  /// No description provided for @m254.
+  ///
+  /// In es, this message translates to:
+  /// **'Preparando envío…'**
+  String get m254;
+
+  /// No description provided for @m255.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirmar envío'**
+  String get m255;
+
+  /// No description provided for @m256.
+  ///
+  /// In es, this message translates to:
+  /// **'{v0} en cola · {v1} enviados · {v2} fallidos · {v3} por verificar'**
+  String m256(String v0, String v1, String v2, String v3);
+
+  /// No description provided for @m257.
+  ///
+  /// In es, this message translates to:
+  /// **'WhatsApp rechazó el envío. Puedes intentarlo de nuevo.'**
+  String get m257;
+
+  /// No description provided for @m258.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisa el mensaje y sus destinatarios.'**
+  String get m258;
+
+  /// No description provided for @m259.
+  ///
+  /// In es, this message translates to:
+  /// **'La fecha cambió. Revisa el evento antes de enviar el aviso.'**
+  String get m259;
+
+  /// No description provided for @m260.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos consultar el envío grupal.'**
+  String get m260;
+
+  /// No description provided for @m261.
+  ///
+  /// In es, this message translates to:
+  /// **'La lista de destinatarios cambió. Revísala antes de enviar.'**
+  String get m261;
+
+  /// No description provided for @m262.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos preparar el envío grupal.'**
+  String get m262;
+
+  /// No description provided for @m263.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar sin avisar'**
+  String get m263;
+
+  /// No description provided for @m264.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar y preparar aviso'**
+  String get m264;
+
+  /// No description provided for @m265.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha anterior'**
+  String get m265;
+
+  /// No description provided for @m266.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva fecha'**
+  String get m266;
+
+  /// No description provided for @m267.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir fecha e invitación'**
+  String get m267;
+
+  /// No description provided for @m268.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha actual'**
+  String get m268;
 }
 
 class _AppLocalizationsDelegate

@@ -763,4 +763,111 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m235 => 'Verifiqué que recibí este importe.';
+
+  @override
+  String get m236 => 'Nuevo mensaje';
+
+  @override
+  String get m237 => 'Volver a conversaciones';
+
+  @override
+  String get m238 => 'No encontramos invitados con ese nombre o teléfono.';
+
+  @override
+  String get m239 =>
+      'Los mensajes de WhatsApp de este evento aparecerán aquí. Puedes iniciar un chat desde Nuevo mensaje.';
+
+  @override
+  String get m240 =>
+      'Abre un chat o inicia un mensaje con cualquier invitado de este evento.';
+
+  @override
+  String get m241 => 'Envíos grupales';
+
+  @override
+  String get m242 => 'Enviar a todos';
+
+  @override
+  String get m243 => 'Historial de envíos';
+
+  @override
+  String get m244 => 'Avisar el cambio de fecha';
+
+  @override
+  String get m245 => 'No pudimos cargar los envíos grupales.';
+
+  @override
+  String get m246 => 'Cargando envíos…';
+
+  @override
+  String get m247 => 'Todavía no hay envíos grupales.';
+
+  @override
+  String get m248 => 'Aquí puedes revisar el estado de cada envío a invitados.';
+
+  @override
+  String m249(String v0) {
+    return 'Se enviará por WhatsApp en chats privados a $v0 invitados.';
+  }
+
+  @override
+  String get m250 => 'Cada aviso incluye el enlace personal de la invitación.';
+
+  @override
+  String get m251 => 'Mensaje de WhatsApp';
+
+  @override
+  String get m252 => 'Todavía nadie recibió la invitación.';
+
+  @override
+  String get m253 => 'Este aviso ya está en el historial de envíos.';
+
+  @override
+  String get m254 => 'Preparando envío…';
+
+  @override
+  String get m255 => 'Confirmar envío';
+
+  @override
+  String m256(String v0, String v1, String v2, String v3) {
+    return '$v0 en cola · $v1 enviados · $v2 fallidos · $v3 por verificar';
+  }
+
+  @override
+  String get m257 => 'WhatsApp rechazó el envío. Puedes intentarlo de nuevo.';
+
+  @override
+  String get m258 => 'Revisa el mensaje y sus destinatarios.';
+
+  @override
+  String get m259 =>
+      'La fecha cambió. Revisa el evento antes de enviar el aviso.';
+
+  @override
+  String get m260 => 'No pudimos consultar el envío grupal.';
+
+  @override
+  String get m261 =>
+      'La lista de destinatarios cambió. Revísala antes de enviar.';
+
+  @override
+  String get m262 => 'No pudimos preparar el envío grupal.';
+
+  @override
+  String get m263 => 'Guardar sin avisar';
+
+  @override
+  String get m264 => 'Guardar y preparar aviso';
+
+  @override
+  String get m265 => 'Fecha anterior';
+
+  @override
+  String get m266 => 'Nueva fecha';
+
+  @override
+  String get m267 => 'Compartir fecha e invitación';
+
+  @override
+  String get m268 => 'Fecha actual';
 }

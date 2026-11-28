@@ -36,6 +36,7 @@ class Celebration {
     this.ownerId = '',
     this.admission,
     this.maybeEnabled = true,
+    this.dateChange,
   });
   final String id, title;
   final DateTime? startsAt;
@@ -44,6 +45,7 @@ class Celebration {
   final String ownerId;
   final GuestAdmission? admission;
   final bool maybeEnabled;
+  final ({int revision, DateTime? startAt, String timeZone})? dateChange;
   factory Celebration.fromJson(Map<String, dynamic> j) => Celebration(
     photoKey:
         (j['photoKeys'] as List? ?? []).whereType<String>().firstOrNull ?? '',
@@ -56,6 +58,14 @@ class Celebration {
     ownerId: j['ownerId'] as String? ?? '',
     admission: GuestAdmission.fromJson(j['admission']),
     maybeEnabled: j['maybeEnabled'] != false,
+    dateChange: switch (j['dateChange']) {
+      final JsonMap value => (
+        revision: (value['revision'] as num).toInt(),
+        startAt: DateTime.tryParse(value['startAt'] as String? ?? ''),
+        timeZone: value['timeZone'] as String? ?? '',
+      ),
+      _ => null,
+    },
   );
 }
 
@@ -68,6 +78,7 @@ class Guest {
     required this.attendingSeats,
     this.companions = const [],
     this.respondedAt,
+    this.sentAt,
     this.phone = '',
     this.maybeReason = '',
     this.companionDetails = const [],
@@ -75,7 +86,7 @@ class Guest {
   final String id, name, response;
   final int seats, attendingSeats;
   final List<String> companions;
-  final DateTime? respondedAt;
+  final DateTime? respondedAt, sentAt;
   final String phone, maybeReason;
   final List<GuestCompanion> companionDetails;
   int get partySeats => attendingSeats > 0 ? attendingSeats : seats;
@@ -104,6 +115,7 @@ class Guest {
         .map(GuestCompanion.fromJson)
         .toList(),
     respondedAt: DateTime.tryParse(j['respondedAt'] as String? ?? ''),
+    sentAt: DateTime.tryParse(j['sentAt'] as String? ?? ''),
     seats: (j['seats'] as num?)?.toInt() ?? 1,
     attendingSeats: (j['attendingSeats'] as num?)?.toInt() ?? 0,
     companions: (j['companions'] as List? ?? [])

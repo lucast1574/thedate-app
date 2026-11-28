@@ -13,6 +13,7 @@ class MessagesRepository {
 
   String get eventPath => '/events/${Uri.encodeComponent(eventId)}';
   String get inboxPath => '$eventPath/conversations';
+  String get campaignsPath => '$eventPath/message-campaigns';
   String threadPath(String guestId) =>
       '$inboxPath/${Uri.encodeComponent(guestId)}';
 
@@ -20,6 +21,35 @@ class MessagesRepository {
       (await api.request(inboxPath) as List)
           .map((value) => GuestConversation.fromJson(value as JsonMap))
           .toList();
+
+  Future<List<MessageCampaign>> campaigns() async =>
+      (await api.request(campaignsPath) as List)
+          .map((value) => MessageCampaign.fromJson(value as JsonMap))
+          .toList();
+
+  Future<MessageCampaign> sendCampaign({
+    required String id,
+    required String text,
+    required int count,
+    Celebration? dateChange,
+  }) async => MessageCampaign.fromJson(
+    await api.request(
+          campaignsPath,
+          method: 'POST',
+          body: {
+            'requestId': id,
+            'kind': dateChange == null ? 'broadcast' : 'date_change',
+            'text': text,
+            'expected': count,
+            if (dateChange != null) ...{
+              'startAt': dateChange.startsAt?.toUtc().toIso8601String(),
+              'timeZone': dateChange.timeZone,
+              'revision': dateChange.dateChange?.revision ?? 0,
+            },
+          },
+        )
+        as JsonMap,
+  );
 
   Future<MessagePage> history(String guestId, {String? before}) async {
     final query = before == null

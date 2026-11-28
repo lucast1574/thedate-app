@@ -765,4 +765,110 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m235 => 'Verifiquei que recebi este valor.';
+
+  @override
+  String get m236 => 'Nova mensagem';
+
+  @override
+  String get m237 => 'Voltar às conversas';
+
+  @override
+  String get m238 => 'Não encontramos convidados com esse nome ou telefone.';
+
+  @override
+  String get m239 =>
+      'As mensagens do WhatsApp deste evento aparecerão aqui. Selecione Nova mensagem para iniciar uma conversa.';
+
+  @override
+  String get m240 =>
+      'Abra uma conversa ou escreva para qualquer convidado deste evento.';
+
+  @override
+  String get m241 => 'Envios em massa';
+
+  @override
+  String get m242 => 'Enviar para todos';
+
+  @override
+  String get m243 => 'Histórico de envios';
+
+  @override
+  String get m244 => 'Avisar sobre a mudança de data';
+
+  @override
+  String get m245 => 'Não conseguimos carregar os envios em massa.';
+
+  @override
+  String get m246 => 'Carregando envios…';
+
+  @override
+  String get m247 => 'Ainda não há envios em massa.';
+
+  @override
+  String get m248 =>
+      'Aqui você pode verificar o status de cada envio aos convidados.';
+
+  @override
+  String m249(String v0) {
+    return 'A mensagem será enviada a $v0 convidados em conversas privadas no WhatsApp.';
+  }
+
+  @override
+  String get m250 => 'Cada aviso inclui o link pessoal do convite.';
+
+  @override
+  String get m251 => 'Mensagem do WhatsApp';
+
+  @override
+  String get m252 => 'Nenhum convidado recebeu o convite ainda.';
+
+  @override
+  String get m253 => 'Este aviso já está no histórico de envios.';
+
+  @override
+  String get m254 => 'Preparando envio…';
+
+  @override
+  String get m255 => 'Confirmar envio';
+
+  @override
+  String m256(String v0, String v1, String v2, String v3) {
+    return '$v0 na fila · $v1 enviados · $v2 com falha · $v3 a verificar';
+  }
+
+  @override
+  String get m257 => 'O WhatsApp recusou o envio. Você pode tentar novamente.';
+
+  @override
+  String get m258 => 'Confira a mensagem e os destinatários.';
+
+  @override
+  String get m259 => 'A data mudou. Confira o evento antes de enviar o aviso.';
+
+  @override
+  String get m260 => 'Não conseguimos consultar o envio em massa.';
+
+  @override
+  String get m261 => 'A lista de destinatários mudou. Confira antes de enviar.';
+
+  @override
+  String get m262 => 'Não conseguimos preparar o envio em massa.';
+
+  @override
+  String get m263 => 'Salvar sem avisar os convidados';
+
+  @override
+  String get m264 => 'Salvar e preparar aviso';
+
+  @override
+  String get m265 => 'Data anterior';
+
+  @override
+  String get m266 => 'Nova data';
+
+  @override
+  String get m267 => 'Compartilhar data e convite';
+
+  @override
+  String get m268 => 'Data atual';
 }

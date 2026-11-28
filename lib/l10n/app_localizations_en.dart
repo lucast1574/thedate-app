@@ -759,4 +759,111 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m235 => 'I verified that I received this amount.';
+
+  @override
+  String get m236 => 'New message';
+
+  @override
+  String get m237 => 'Back to conversations';
+
+  @override
+  String get m238 => 'We couldn\'t find any guests with that name or number.';
+
+  @override
+  String get m239 =>
+      'WhatsApp messages for this event will appear here. Select New message to start a chat.';
+
+  @override
+  String get m240 =>
+      'Open a chat or start a conversation with any guest at this event.';
+
+  @override
+  String get m241 => 'Group sends';
+
+  @override
+  String get m242 => 'Send to all';
+
+  @override
+  String get m243 => 'Send history';
+
+  @override
+  String get m244 => 'Announce the date change';
+
+  @override
+  String get m245 => 'We couldn\'t load group sends.';
+
+  @override
+  String get m246 => 'Loading sends…';
+
+  @override
+  String get m247 => 'No group sends yet.';
+
+  @override
+  String get m248 => 'You can check the status of each group send here.';
+
+  @override
+  String m249(String v0) {
+    return 'This will go to $v0 guests in private WhatsApp chats.';
+  }
+
+  @override
+  String get m250 =>
+      'Each notice includes the guest\'s personal invitation link.';
+
+  @override
+  String get m251 => 'WhatsApp message';
+
+  @override
+  String get m252 => 'No guests have received the invitation yet.';
+
+  @override
+  String get m253 => 'This notice is already in the send history.';
+
+  @override
+  String get m254 => 'Preparing to send…';
+
+  @override
+  String get m255 => 'Confirm send';
+
+  @override
+  String m256(String v0, String v1, String v2, String v3) {
+    return '$v0 queued · $v1 sent · $v2 failed · $v3 to verify';
+  }
+
+  @override
+  String get m257 => 'WhatsApp rejected the message. You can try again.';
+
+  @override
+  String get m258 => 'Check the message and its recipients.';
+
+  @override
+  String get m259 =>
+      'The date changed. Check the event before sending the notice.';
+
+  @override
+  String get m260 => 'We couldn\'t look up the group send.';
+
+  @override
+  String get m261 => 'The recipient list changed. Review it before sending.';
+
+  @override
+  String get m262 => 'We couldn\'t prepare the group send.';
+
+  @override
+  String get m263 => 'Save without notifying guests';
+
+  @override
+  String get m264 => 'Save and prepare notice';
+
+  @override
+  String get m265 => 'Previous date';
+
+  @override
+  String get m266 => 'New date';
+
+  @override
+  String get m267 => 'Share the date and invitation';
+
+  @override
+  String get m268 => 'Current date';
 }

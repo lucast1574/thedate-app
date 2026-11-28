@@ -28,6 +28,8 @@ class ConversationScreen extends StatefulWidget {
     required this.api,
     required this.pending,
     required this.canPay,
+    this.draftText = '',
+    this.onDraftChanged,
   });
 
   final AppModel model;
@@ -35,13 +37,15 @@ class ConversationScreen extends StatefulWidget {
   final Guest guest;
   final MessagesRepository api;
   final bool pending, canPay;
+  final String draftText;
+  final ValueChanged<String>? onDraftChanged;
 
   @override
   State<ConversationScreen> createState() => _ConversationScreenState();
 }
 
 class _ConversationScreenState extends State<ConversationScreen> {
-  final draft = TextEditingController();
+  late final draft = TextEditingController(text: widget.draftText);
   final scroll = ScrollController();
   late Guest guest = widget.guest;
   late bool pending = widget.pending;
@@ -57,6 +61,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
   @override
   void initState() {
     super.initState();
+    draft.addListener(saveDraft);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       unawaited(initialLoad());
@@ -65,6 +70,8 @@ class _ConversationScreenState extends State<ConversationScreen> {
       if (visible) unawaited(load());
     });
   }
+
+  void saveDraft() => widget.onDraftChanged?.call(draft.text);
 
   Future<void> initialLoad() async {
     await load();
@@ -188,6 +195,13 @@ class _ConversationScreenState extends State<ConversationScreen> {
           outgoing = null;
           error = null;
         });
+      } else if (result.delivery == 'failed') {
+        outgoing = null;
+        setState(
+          () => error = tr(
+            'WhatsApp rechazó el envío. Puedes intentarlo de nuevo.',
+          ),
+        );
       } else {
         setState(
           () => error = tr(
@@ -405,7 +419,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                           child: MessageInput(
                             key: const Key('whatsapp-draft'),
                             controller: draft,
-                            label: tr('Responder por WhatsApp'),
+                            label: tr('Mensaje de WhatsApp'),
                             keyboardType: TextInputType.multiline,
                             lines: 4,
                             maxLength: 4000,

@@ -345,5 +345,61 @@
   "m232": "Ver adjunto",
   "m233": "Ver mensajes anteriores",
   "m234": "Ver más movimientos",
-  "m235": "Verifiqué que recibí este importe."
+  "m235": "Verifiqué que recibí este importe.",
+  "m236": "Nuevo mensaje",
+  "m237": "Volver a conversaciones",
+  "m238": "No encontramos invitados con ese nombre o teléfono.",
+  "m239": "Los mensajes de WhatsApp de este evento aparecerán aquí. Puedes iniciar un chat desde Nuevo mensaje.",
+  "m240": "Abre un chat o inicia un mensaje con cualquier invitado de este evento.",
+  "m241": "Envíos grupales",
+  "m242": "Enviar a todos",
+  "m243": "Historial de envíos",
+  "m244": "Avisar el cambio de fecha",
+  "m245": "No pudimos cargar los envíos grupales.",
+  "m246": "Cargando envíos…",
+  "m247": "Todavía no hay envíos grupales.",
+  "m248": "Aquí puedes revisar el estado de cada envío a invitados.",
+  "m249": "Se enviará por WhatsApp en chats privados a {v0} invitados.",
+  "@m249": {
+    "placeholders": {
+      "v0": {
+        "type": "String"
+      }
+    }
+  },
+  "m250": "Cada aviso incluye el enlace personal de la invitación.",
+  "m251": "Mensaje de WhatsApp",
+  "m252": "Todavía nadie recibió la invitación.",
+  "m253": "Este aviso ya está en el historial de envíos.",
+  "m254": "Preparando envío…",
+  "m255": "Confirmar envío",
+  "m256": "{v0} en cola · {v1} enviados · {v2} fallidos · {v3} por verificar",
+  "@m256": {
+    "placeholders": {
+      "v0": {
+        "type": "String"
+      },
+      "v1": {
+        "type": "String"
+      },
+      "v2": {
+        "type": "String"
+      },
+      "v3": {
+        "type": "String"
+      }
+    }
+  },
+  "m257": "WhatsApp rechazó el envío. Puedes intentarlo de nuevo.",
+  "m258": "Revisa el mensaje y sus destinatarios.",
+  "m259": "La fecha cambió. Revisa el evento antes de enviar el aviso.",
+  "m260": "No pudimos consultar el envío grupal.",
+  "m261": "La lista de destinatarios cambió. Revísala antes de enviar.",
+  "m262": "No pudimos preparar el envío grupal.",
+  "m263": "Guardar sin avisar",
+  "m264": "Guardar y preparar aviso",
+  "m265": "Fecha anterior",
+  "m266": "Nueva fecha",
+  "m267": "Compartir fecha e invitación",
+  "m268": "Fecha actual"
 }

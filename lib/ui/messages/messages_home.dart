@@ -13,6 +13,8 @@ import '../widgets/brand.dart';
 import '../widgets/common.dart';
 import '../widgets/presentation.dart';
 import 'conversation_screen.dart';
+import 'message_campaign_screen.dart';
+import 'message_guest_picker.dart';
 import 'message_input.dart';
 import 'payments_screen.dart';
 
@@ -25,6 +27,7 @@ class MessagesHome extends StatefulWidget {
     required this.onUnread,
     required this.initialQuery,
     required this.onQueryChanged,
+    required this.drafts,
   });
 
   final AppModel model;
@@ -33,6 +36,7 @@ class MessagesHome extends StatefulWidget {
   final ValueChanged<int> onUnread;
   final String initialQuery;
   final ValueChanged<String> onQueryChanged;
+  final Map<String, String> drafts;
 
   @override
   State<MessagesHome> createState() => _MessagesHomeState();
@@ -74,9 +78,7 @@ class _MessagesHomeState extends State<MessagesHome> {
     if (loading) return;
     loading = true;
     try {
-      final list = widget.event.publishedAt == null
-          ? <GuestConversation>[]
-          : await api.conversations();
+      final list = await api.conversations();
       if (!mounted) return;
       setState(() {
         conversations = list;
@@ -94,7 +96,7 @@ class _MessagesHomeState extends State<MessagesHome> {
     }
   }
 
-  Future<void> open(Guest guest, GuestConversation conversation) async {
+  Future<void> open(Guest guest, GuestConversation? conversation) async {
     FocusManager.instance.primaryFocus?.unfocus();
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -103,8 +105,39 @@ class _MessagesHomeState extends State<MessagesHome> {
           event: widget.event,
           guest: guest,
           api: api,
-          pending: conversation.pending,
+          pending: conversation?.pending ?? false,
           canPay: widget.canPay,
+          draftText: widget.drafts[guest.id] ?? '',
+          onDraftChanged: (text) => widget.drafts[guest.id] = text,
+        ),
+      ),
+    );
+    if (mounted) await load();
+  }
+
+  Future<void> newMessage(List<Guest> guests) async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    final guest = await Navigator.of(context).push<Guest>(
+      MaterialPageRoute(
+        builder: (_) => MessageGuestPicker(event: widget.event, guests: guests),
+      ),
+    );
+    if (guest != null && mounted) {
+      await open(
+        guest,
+        conversations?.where((item) => item.guestId == guest.id).firstOrNull,
+      );
+    }
+  }
+
+  Future<void> openCampaigns(List<Guest> guests) async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => MessageCampaignScreen(
+          event: widget.event,
+          guests: guests,
+          api: api,
         ),
       ),
     );
@@ -117,18 +150,12 @@ class _MessagesHomeState extends State<MessagesHome> {
       for (final guest in widget.model.data?.guests ?? <Guest>[])
         guest.id: guest,
     };
-    final query = search.text.trim().toLowerCase();
-    final phoneQuery = query.replaceAll(RegExp(r'[^0-9]'), '');
     final visible = (conversations ?? []).where((item) {
       final guest = guests[item.guestId];
       if (guest == null) return false;
-      return (guest.name.toLowerCase().contains(query) ||
-              (phoneQuery.isNotEmpty &&
-                  guest.phone
-                      .replaceAll(RegExp(r'[^0-9]'), '')
-                      .contains(phoneQuery))) &&
+      return matchesMessageGuest(guest, search.text) &&
           (filter == 0 ||
-              (item.last.incoming && item.pending == (filter == 1)));
+              (item.receivedMessage && item.pending == (filter == 1)));
     }).toList();
     return DismissMessageKeyboard(
       child: RefreshIndicator(
@@ -171,6 +198,47 @@ class _MessagesHomeState extends State<MessagesHome> {
                       revision: widget.model.updatedAt,
                     )
                   else ...[
+                    Row(
+                      children: [
+                        Expanded(
+                          child: FilledButton(
+                            style: FilledButton.styleFrom(
+                              minimumSize: const Size(0, 48),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 8,
+                              ),
+                            ),
+                            onPressed: guests.isEmpty
+                                ? null
+                                : () => newMessage(guests.values.toList()),
+                            child: Text(
+                              tr('Nuevo mensaje'),
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: OutlinedButton(
+                            style: OutlinedButton.styleFrom(
+                              minimumSize: const Size(0, 48),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 8,
+                              ),
+                            ),
+                            onPressed: () =>
+                                openCampaigns(guests.values.toList()),
+                            child: Text(
+                              tr('Envíos grupales'),
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
                     MessageInput(
                       controller: search,
                       label: tr('Buscar invitado o teléfono'),
@@ -270,7 +338,7 @@ class _MessagesHomeState extends State<MessagesHome> {
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                             ),
-                            if (entry.last.incoming)
+                            if (entry.receivedMessage)
                               Text(
                                 entry.pending
                                     ? tr('Pendiente')

@@ -499,6 +499,77 @@ String tr(String source, [Map<String, Object?> values = const {}]) {
       return strings.m234;
     case "Verifiqué que recibí este importe.":
       return strings.m235;
+    case "Nuevo mensaje":
+      return strings.m236;
+    case "Volver a conversaciones":
+      return strings.m237;
+    case "No encontramos invitados con ese nombre o teléfono.":
+      return strings.m238;
+    case "Los mensajes de WhatsApp de este evento aparecerán aquí. Puedes iniciar un chat desde Nuevo mensaje.":
+      return strings.m239;
+    case "Abre un chat o inicia un mensaje con cualquier invitado de este evento.":
+      return strings.m240;
+    case "Envíos grupales":
+      return strings.m241;
+    case "Enviar a todos":
+      return strings.m242;
+    case "Historial de envíos":
+      return strings.m243;
+    case "Avisar el cambio de fecha":
+      return strings.m244;
+    case "No pudimos cargar los envíos grupales.":
+      return strings.m245;
+    case "Cargando envíos…":
+      return strings.m246;
+    case "Todavía no hay envíos grupales.":
+      return strings.m247;
+    case "Aquí puedes revisar el estado de cada envío a invitados.":
+      return strings.m248;
+    case "Se enviará por WhatsApp en chats privados a {v0} invitados.":
+      return strings.m249('${values['v0'] ?? ''}');
+    case "Cada aviso incluye el enlace personal de la invitación.":
+      return strings.m250;
+    case "Mensaje de WhatsApp":
+      return strings.m251;
+    case "Todavía nadie recibió la invitación.":
+      return strings.m252;
+    case "Este aviso ya está en el historial de envíos.":
+      return strings.m253;
+    case "Preparando envío…":
+      return strings.m254;
+    case "Confirmar envío":
+      return strings.m255;
+    case "{v0} en cola · {v1} enviados · {v2} fallidos · {v3} por verificar":
+      return strings.m256(
+        '${values['v0'] ?? ''}',
+        '${values['v1'] ?? ''}',
+        '${values['v2'] ?? ''}',
+        '${values['v3'] ?? ''}',
+      );
+    case "WhatsApp rechazó el envío. Puedes intentarlo de nuevo.":
+      return strings.m257;
+    case "Revisa el mensaje y sus destinatarios.":
+      return strings.m258;
+    case "La fecha cambió. Revisa el evento antes de enviar el aviso.":
+      return strings.m259;
+    case "No pudimos consultar el envío grupal.":
+      return strings.m260;
+    case "La lista de destinatarios cambió. Revísala antes de enviar.":
+      return strings.m261;
+    case "No pudimos preparar el envío grupal.":
+      return strings.m262;
+    case "Guardar sin avisar":
+      return strings.m263;
+    case "Guardar y preparar aviso":
+      return strings.m264;
+    case "Fecha anterior":
+      return strings.m265;
+    case "Nueva fecha":
+      return strings.m266;
+    case "Compartir fecha e invitación":
+      return strings.m267;
+    case "Fecha actual":
+      return strings.m268;
     default:
       return source;
   }
