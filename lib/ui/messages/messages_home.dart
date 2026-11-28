@@ -17,6 +17,7 @@ import 'message_campaign_screen.dart';
 import 'message_guest_picker.dart';
 import 'message_input.dart';
 import 'payments_screen.dart';
+import 'sent_invitation_contacts.dart';
 
 class MessagesHome extends StatefulWidget {
   const MessagesHome({
@@ -157,6 +158,20 @@ class _MessagesHomeState extends State<MessagesHome> {
           (filter == 0 ||
               (item.receivedMessage && item.pending == (filter == 1)));
     }).toList();
+    final withConversation = (conversations ?? [])
+        .map((item) => item.guestId)
+        .toSet();
+    final sentContacts = filter == 0 && (conversations != null || error != null)
+        ? guests.values
+              .where(
+                (guest) =>
+                    guest.sentAt != null &&
+                    guest.phone.isNotEmpty &&
+                    !withConversation.contains(guest.id) &&
+                    matchesMessageGuest(guest, search.text),
+              )
+              .toList()
+        : <Guest>[];
     final actionShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(wedding ? 5 : 14),
     );
@@ -280,7 +295,10 @@ class _MessagesHomeState extends State<MessagesHome> {
                     if (error != null) Notice(error!, onRetry: load),
                     if (conversations == null && error == null)
                       const Center(child: CircularProgressIndicator())
-                    else if (conversations?.isEmpty ?? false)
+                    else if ((conversations?.isEmpty ?? false) &&
+                        sentContacts.isEmpty &&
+                        search.text.trim().isEmpty &&
+                        filter == 0)
                       EmptyState(
                         title: tr('Aún no hay conversaciones'),
                         body: tr(
@@ -288,7 +306,9 @@ class _MessagesHomeState extends State<MessagesHome> {
                         ),
                         icon: Symbol.messages,
                       )
-                    else if (visible.isEmpty && error == null)
+                    else if (visible.isEmpty &&
+                        sentContacts.isEmpty &&
+                        error == null)
                       EmptyState(
                         title: tr('No hay conversaciones con estos filtros.'),
                         body: tr('Prueba otra búsqueda o cambia el filtro.'),
@@ -380,6 +400,11 @@ class _MessagesHomeState extends State<MessagesHome> {
                     );
                   },
                 ),
+              ),
+            if ((section == 0 || !widget.canPay) && sentContacts.isNotEmpty)
+              SentInvitationContacts(
+                guests: sentContacts,
+                onSelect: (guest) => open(guest, null),
               ),
           ],
         ),

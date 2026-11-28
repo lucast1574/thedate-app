@@ -16,7 +16,10 @@ import 'package:thedate_app/ui/messages/message_input.dart';
 import 'package:thedate_app/ui/widgets/bottom_tabs.dart';
 
 class _InboxFixture extends EventsRepository {
-  _InboxFixture() : super(api: ApiClient(client: MockClient(handle)));
+  _InboxFixture({this.sentContacts = false})
+    : super(api: ApiClient(client: MockClient(handle)));
+
+  final bool sentContacts;
 
   static final _image = base64Decode(
     'iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAE0lEQVR4nGP8//8/AwwwwVl4OQCWbgMF7ZjH1AAAAABJRU5ErkJggg==',
@@ -108,7 +111,7 @@ class _InboxFixture extends EventsRepository {
     ),
   ];
   @override
-  Future<Snapshot> snapshot(String id) async => const Snapshot([
+  Future<Snapshot> snapshot(String id) async => Snapshot([
     Guest(
       id: 'guest',
       name: 'Sofía Rivera',
@@ -116,6 +119,7 @@ class _InboxFixture extends EventsRepository {
       response: 'going',
       seats: 1,
       attendingSeats: 1,
+      sentAt: sentContacts ? DateTime(2026, 11, 18) : null,
     ),
     Guest(
       id: 'new-guest',
@@ -124,6 +128,7 @@ class _InboxFixture extends EventsRepository {
       response: 'pending',
       seats: 1,
       attendingSeats: 0,
+      sentAt: sentContacts ? DateTime(2026, 11, 18) : null,
     ),
   ], []);
 }
@@ -139,12 +144,16 @@ void main() {
   );
   final draft = find.byKey(const Key('whatsapp-draft'));
 
-  Future<void> setup(WidgetTester tester, {double width = 390}) async {
+  Future<void> setup(
+    WidgetTester tester, {
+    double width = 390,
+    bool sentContacts = false,
+  }) async {
     tester.view.physicalSize = Size(width, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    final model = AppModel(_InboxFixture());
+    final model = AppModel(_InboxFixture(sentContacts: sentContacts));
     await tester.pumpWidget(DateApp(model: model));
     await tester.pumpAndSettle();
     expect(
@@ -277,6 +286,36 @@ void main() {
         'Hola, Tomás',
       );
       expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+    variant: TargetPlatformVariant({
+      TargetPlatform.iOS,
+      TargetPlatform.android,
+    }),
+  );
+
+  testWidgets(
+    'opens a sent invitation directly from the inbox without duplicating existing chats',
+    (tester) async {
+      await setup(tester, sentContacts: true);
+      await tester.enterText(editable(search), '300-123');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+      expect(find.text('Invitaciones enviadas'), findsOneWidget);
+      await tester.ensureVisible(find.text('Escribir mensaje'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Escribir mensaje'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ConversationScreen), findsOneWidget);
+      expect(find.text('Tomás León'), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(editable(search));
+      await tester.enterText(editable(search), 'Sofía');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+      expect(find.text('Sofía Rivera'), findsOneWidget);
+      expect(find.text('Escribir mensaje'), findsNothing);
       await tester.pumpWidget(const SizedBox());
     },
     variant: TargetPlatformVariant({

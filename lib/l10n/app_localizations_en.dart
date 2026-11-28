@@ -866,4 +866,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m268 => 'Current date';
+
+  @override
+  String get m269 => 'Write a message';
+
+  @override
+  String get m270 => 'Invitations sent';
 }

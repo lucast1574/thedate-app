@@ -870,4 +870,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get m268 => 'Fecha actual';
+
+  @override
+  String get m269 => 'Escribir mensaje';
+
+  @override
+  String get m270 => 'Invitaciones enviadas';
 }

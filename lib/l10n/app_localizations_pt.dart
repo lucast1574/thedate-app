@@ -871,4 +871,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m268 => 'Data atual';
+
+  @override
+  String get m269 => 'Escrever mensagem';
+
+  @override
+  String get m270 => 'Convites enviados';
 }

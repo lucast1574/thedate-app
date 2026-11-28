@@ -1713,6 +1713,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Fecha actual'**
   String get m268;
+
+  /// No description provided for @m269.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribir mensaje'**
+  String get m269;
+
+  /// No description provided for @m270.
+  ///
+  /// In es, this message translates to:
+  /// **'Invitaciones enviadas'**
+  String get m270;
 }
 
 class _AppLocalizationsDelegate

@@ -570,6 +570,10 @@ String tr(String source, [Map<String, Object?> values = const {}]) {
       return strings.m267;
     case "Fecha actual":
       return strings.m268;
+    case "Escribir mensaje":
+      return strings.m269;
+    case "Invitaciones enviadas":
+      return strings.m270;
     default:
       return source;
   }
