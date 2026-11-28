@@ -574,6 +574,8 @@ String tr(String source, [Map<String, Object?> values = const {}]) {
       return strings.m269;
     case "Invitaciones enviadas":
       return strings.m270;
+    case "El aviso de la nueva fecha se está preparando automáticamente.":
+      return strings.m271;
     default:
       return source;
   }

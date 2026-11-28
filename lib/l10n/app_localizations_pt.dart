@@ -877,4 +877,8 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m270 => 'Convites enviados';
+
+  @override
+  String get m271 =>
+      'O aviso da nova data está sendo preparado automaticamente.';
 }

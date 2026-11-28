@@ -37,6 +37,7 @@ class Celebration {
     this.admission,
     this.maybeEnabled = true,
     this.dateChange,
+    this.dateNoticePending = false,
   });
   final String id, title;
   final DateTime? startsAt;
@@ -46,6 +47,7 @@ class Celebration {
   final GuestAdmission? admission;
   final bool maybeEnabled;
   final ({int revision, DateTime? startAt, String timeZone})? dateChange;
+  final bool dateNoticePending;
   factory Celebration.fromJson(Map<String, dynamic> j) => Celebration(
     photoKey:
         (j['photoKeys'] as List? ?? []).whereType<String>().firstOrNull ?? '',
@@ -58,6 +60,7 @@ class Celebration {
     ownerId: j['ownerId'] as String? ?? '',
     admission: GuestAdmission.fromJson(j['admission']),
     maybeEnabled: j['maybeEnabled'] != false,
+    dateNoticePending: j['dateNoticePendingAt'] is String,
     dateChange: switch (j['dateChange']) {
       final JsonMap value => (
         revision: (value['revision'] as num).toInt(),

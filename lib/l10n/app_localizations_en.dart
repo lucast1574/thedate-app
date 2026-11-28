@@ -872,4 +872,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m270 => 'Invitations sent';
+
+  @override
+  String get m271 => 'The new date notice is being prepared automatically.';
 }

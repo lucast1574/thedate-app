@@ -1725,6 +1725,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Invitaciones enviadas'**
   String get m270;
+
+  /// No description provided for @m271.
+  ///
+  /// In es, this message translates to:
+  /// **'El aviso de la nueva fecha se está preparando automáticamente.'**
+  String get m271;
 }
 
 class _AppLocalizationsDelegate

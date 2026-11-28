@@ -146,6 +146,7 @@ class _MessageCampaignScreenState extends State<MessageCampaignScreen> {
     final canSendDate =
         canSend &&
         event.publishedAt != null &&
+        !event.dateNoticePending &&
         event.startsAt != null &&
         invited > 0;
     final dateTitle = change == null
@@ -198,6 +199,12 @@ class _MessageCampaignScreenState extends State<MessageCampaignScreen> {
                       label: Text(tr(dateTitle)),
                     ),
                   const SizedBox(height: 24),
+                  if (event.dateNoticePending && !notified)
+                    Notice(
+                      tr(
+                        'El aviso de la nueva fecha se está preparando automáticamente.',
+                      ),
+                    ),
                   Text(
                     tr('Historial de envíos'),
                     style: Theme.of(context).textTheme.titleMedium,
