@@ -157,6 +157,9 @@ class _MessagesHomeState extends State<MessagesHome> {
           (filter == 0 ||
               (item.receivedMessage && item.pending == (filter == 1)));
     }).toList();
+    final actionShape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(wedding ? 5 : 14),
+    );
     return DismissMessageKeyboard(
       child: RefreshIndicator(
         onRefresh: () async {
@@ -204,6 +207,7 @@ class _MessagesHomeState extends State<MessagesHome> {
                           child: FilledButton(
                             style: FilledButton.styleFrom(
                               minimumSize: const Size(0, 48),
+                              shape: actionShape,
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 8,
                                 vertical: 8,
@@ -223,6 +227,7 @@ class _MessagesHomeState extends State<MessagesHome> {
                           child: OutlinedButton(
                             style: OutlinedButton.styleFrom(
                               minimumSize: const Size(0, 48),
+                              shape: actionShape,
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 8,
                                 vertical: 8,

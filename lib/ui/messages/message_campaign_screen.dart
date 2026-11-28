@@ -14,6 +14,7 @@ import '../widgets/app_icon.dart';
 import '../widgets/common.dart';
 import '../widgets/presentation.dart';
 import 'message_input.dart';
+import 'message_options.dart';
 
 enum _CampaignMode { history, broadcast, dateChange }
 
@@ -164,6 +165,7 @@ class _MessageCampaignScreenState extends State<MessageCampaignScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
+          leading: const MessageBackButton(),
           title: Text(
             tr(
               history

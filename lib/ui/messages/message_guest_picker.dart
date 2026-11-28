@@ -6,6 +6,7 @@ import '../widgets/app_icon.dart';
 import '../widgets/common.dart';
 import '../widgets/presentation.dart';
 import 'message_input.dart';
+import 'message_options.dart';
 
 bool matchesMessageGuest(Guest guest, String query) {
   final term = query.trim().toLowerCase();
@@ -48,7 +49,10 @@ class _MessageGuestPickerState extends State<MessageGuestPicker> {
         )
         .toList();
     return Scaffold(
-      appBar: AppBar(title: Text(tr('Nuevo mensaje'))),
+      appBar: AppBar(
+        leading: const MessageBackButton(),
+        title: Text(tr('Nuevo mensaje')),
+      ),
       body: SafeArea(
         child: DismissMessageKeyboard(
           child: Column(
