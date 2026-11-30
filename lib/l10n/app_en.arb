@@ -373,23 +373,10 @@
   "m253": "This notice is already in the send history.",
   "m254": "Preparing to send…",
   "m255": "Confirm send",
-  "m256": "{v0} queued · {v1} sent · {v2} failed · {v3} to verify",
-  "@m256": {
-    "placeholders": {
-      "v0": {
-        "type": "String"
-      },
-      "v1": {
-        "type": "String"
-      },
-      "v2": {
-        "type": "String"
-      },
-      "v3": {
-        "type": "String"
-      }
-    }
-  },
+  "campaignSent": "Sent",
+  "campaignQueued": "Queued",
+  "campaignFailed": "Failed",
+  "campaignUncertain": "To verify",
   "m257": "WhatsApp rejected the message. You can try again.",
   "m258": "Check the message and its recipients.",
   "m259": "The date changed. Check the event before sending the notice.",

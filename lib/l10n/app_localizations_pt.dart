@@ -832,9 +832,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get m255 => 'Confirmar envio';
 
   @override
-  String m256(String v0, String v1, String v2, String v3) {
-    return '$v0 na fila · $v1 enviados · $v2 com falha · $v3 a verificar';
-  }
+  String get campaignSent => 'Enviados';
+
+  @override
+  String get campaignQueued => 'Na fila';
+
+  @override
+  String get campaignFailed => 'Com falha';
+
+  @override
+  String get campaignUncertain => 'A verificar';
 
   @override
   String get m257 => 'O WhatsApp recusou o envio. Você pode tentar novamente.';

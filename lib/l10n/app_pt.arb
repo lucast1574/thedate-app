@@ -373,23 +373,10 @@
   "m253": "Este aviso já está no histórico de envios.",
   "m254": "Preparando envio…",
   "m255": "Confirmar envio",
-  "m256": "{v0} na fila · {v1} enviados · {v2} com falha · {v3} a verificar",
-  "@m256": {
-    "placeholders": {
-      "v0": {
-        "type": "String"
-      },
-      "v1": {
-        "type": "String"
-      },
-      "v2": {
-        "type": "String"
-      },
-      "v3": {
-        "type": "String"
-      }
-    }
-  },
+  "campaignSent": "Enviados",
+  "campaignQueued": "Na fila",
+  "campaignFailed": "Com falha",
+  "campaignUncertain": "A verificar",
   "m257": "O WhatsApp recusou o envio. Você pode tentar novamente.",
   "m258": "Confira a mensagem e os destinatários.",
   "m259": "A data mudou. Confira o evento antes de enviar o aviso.",

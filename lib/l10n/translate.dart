@@ -539,13 +539,14 @@ String tr(String source, [Map<String, Object?> values = const {}]) {
       return strings.m254;
     case "Confirmar envío":
       return strings.m255;
-    case "{v0} en cola · {v1} enviados · {v2} fallidos · {v3} por verificar":
-      return strings.m256(
-        '${values['v0'] ?? ''}',
-        '${values['v1'] ?? ''}',
-        '${values['v2'] ?? ''}',
-        '${values['v3'] ?? ''}',
-      );
+    case "Enviados":
+      return strings.campaignSent;
+    case "En cola":
+      return strings.campaignQueued;
+    case "Fallidos":
+      return strings.campaignFailed;
+    case "Por verificar":
+      return strings.campaignUncertain;
     case "WhatsApp rechazó el envío. Puedes intentarlo de nuevo.":
       return strings.m257;
     case "Revisa el mensaje y sus destinatarios.":

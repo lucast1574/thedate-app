@@ -1636,11 +1636,29 @@ abstract class AppLocalizations {
   /// **'Confirmar envío'**
   String get m255;
 
-  /// No description provided for @m256.
+  /// No description provided for @campaignSent.
   ///
   /// In es, this message translates to:
-  /// **'{v0} en cola · {v1} enviados · {v2} fallidos · {v3} por verificar'**
-  String m256(String v0, String v1, String v2, String v3);
+  /// **'Enviados'**
+  String get campaignSent;
+
+  /// No description provided for @campaignQueued.
+  ///
+  /// In es, this message translates to:
+  /// **'En cola'**
+  String get campaignQueued;
+
+  /// No description provided for @campaignFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'Fallidos'**
+  String get campaignFailed;
+
+  /// No description provided for @campaignUncertain.
+  ///
+  /// In es, this message translates to:
+  /// **'Por verificar'**
+  String get campaignUncertain;
 
   /// No description provided for @m257.
   ///

@@ -826,9 +826,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m255 => 'Confirm send';
 
   @override
-  String m256(String v0, String v1, String v2, String v3) {
-    return '$v0 queued · $v1 sent · $v2 failed · $v3 to verify';
-  }
+  String get campaignSent => 'Sent';
+
+  @override
+  String get campaignQueued => 'Queued';
+
+  @override
+  String get campaignFailed => 'Failed';
+
+  @override
+  String get campaignUncertain => 'To verify';
 
   @override
   String get m257 => 'WhatsApp rejected the message. You can try again.';

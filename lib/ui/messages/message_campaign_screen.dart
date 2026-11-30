@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../app_config.dart';
 import '../../data/api_client.dart';
 import '../../data/messages_repository.dart';
 import '../../domain/invitation_details.dart';
@@ -205,9 +206,12 @@ class _MessageCampaignScreenState extends State<MessageCampaignScreen> {
                         'El aviso de la nueva fecha se está preparando automáticamente.',
                       ),
                     ),
-                  Text(
-                    tr('Historial de envíos'),
-                    style: Theme.of(context).textTheme.titleMedium,
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      tr('Historial de envíos'),
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
                   ),
                   const SizedBox(height: 12),
                   if (loadError != null) Notice(loadError!, onRetry: load),
@@ -297,36 +301,134 @@ class _CampaignEntry extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
+    final colors = theme.colorScheme;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLowest,
+        border: Border.all(color: colors.outlineVariant),
+        borderRadius: BorderRadius.circular(
+          AppConfig.product == 'wedding' ? 8 : 16,
+        ),
+      ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Divider(),
-          if (campaign.createdAt case final time?)
-            Text(
-              DateFormat.yMMMd(
-                deviceLocale.languageCode,
-              ).add_jm().format(time.toLocal()),
-              style: theme.textTheme.bodySmall,
+          if (campaign.createdAt case final time?) ...[
+            Row(
+              children: [
+                const AppIcon(Symbol.clock, size: 15),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    DateFormat.yMMMd(
+                      deviceLocale.languageCode,
+                    ).add_jm().format(time.toLocal()),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ),
+              ],
             ),
-          const SizedBox(height: 8),
-          Text(campaign.text),
-          const SizedBox(height: 8),
+            const SizedBox(height: 10),
+          ],
           Text(
-            tr(
-              '{v0} en cola · {v1} enviados · {v2} fallidos · {v3} por verificar',
-              {
-                'v0': campaign.queued,
-                'v1': campaign.sent,
-                'v2': campaign.failed,
-                'v3': campaign.uncertain,
-              },
+            campaign.text,
+            style: theme.textTheme.bodyMedium!.copyWith(
+              fontSize: 15,
+              height: 1.45,
             ),
-            style: theme.textTheme.bodySmall,
+          ),
+          const SizedBox(height: 12),
+          const Divider(height: 1),
+          const SizedBox(height: 12),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              const spacing = 12.0;
+              final columnWidth = (constraints.maxWidth - spacing) / 2;
+              final minColumnWidth = MediaQuery.textScalerOf(
+                context,
+              ).scale(104);
+              final countWidth = columnWidth >= minColumnWidth
+                  ? columnWidth
+                  : constraints.maxWidth;
+              return Wrap(
+                spacing: spacing,
+                runSpacing: 6,
+                children: [
+                  SizedBox(
+                    width: countWidth,
+                    child: _CampaignCount(
+                      count: campaign.sent,
+                      label: tr('Enviados'),
+                      activeColor: colors.primary,
+                    ),
+                  ),
+                  SizedBox(
+                    width: countWidth,
+                    child: _CampaignCount(
+                      count: campaign.queued,
+                      label: tr('En cola'),
+                    ),
+                  ),
+                  SizedBox(
+                    width: countWidth,
+                    child: _CampaignCount(
+                      count: campaign.failed,
+                      label: tr('Fallidos'),
+                      activeColor: colors.error,
+                    ),
+                  ),
+                  SizedBox(
+                    width: countWidth,
+                    child: _CampaignCount(
+                      count: campaign.uncertain,
+                      label: tr('Por verificar'),
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
         ],
       ),
+    );
+  }
+}
+
+class _CampaignCount extends StatelessWidget {
+  const _CampaignCount({
+    required this.count,
+    required this.label,
+    this.activeColor,
+  });
+
+  final int count;
+  final String label;
+  final Color? activeColor;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final style = theme.textTheme.bodySmall!;
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(
+            text: NumberFormat.decimalPattern(
+              deviceLocale.languageCode,
+            ).format(count),
+            style: style.copyWith(
+              color: count > 0 ? activeColor ?? colors.onSurface : null,
+              fontWeight: FontWeight.w700,
+              fontVariations: const [FontVariation('wght', 700)],
+            ),
+          ),
+          TextSpan(text: ' $label'),
+        ],
+      ),
+      style: style,
     );
   }
 }
