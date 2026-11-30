@@ -882,4 +882,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m271 => 'The new date notice is being prepared automatically.';
+
+  @override
+  String get m272 => 'Needs attention';
+
+  @override
+  String get m273 => 'Payment pending';
+
+  @override
+  String get m274 => 'New';
+
+  @override
+  String get m275 => 'Confirmed';
 }

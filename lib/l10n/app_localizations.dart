@@ -1749,6 +1749,30 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'El aviso de la nueva fecha se está preparando automáticamente.'**
   String get m271;
+
+  /// No description provided for @m272.
+  ///
+  /// In es, this message translates to:
+  /// **'Por atender'**
+  String get m272;
+
+  /// No description provided for @m273.
+  ///
+  /// In es, this message translates to:
+  /// **'Pago pendiente'**
+  String get m273;
+
+  /// No description provided for @m274.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo'**
+  String get m274;
+
+  /// No description provided for @m275.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirmado'**
+  String get m275;
 }
 
 class _AppLocalizationsDelegate

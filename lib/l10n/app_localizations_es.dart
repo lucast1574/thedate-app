@@ -887,4 +887,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get m271 =>
       'El aviso de la nueva fecha se está preparando automáticamente.';
+
+  @override
+  String get m272 => 'Por atender';
+
+  @override
+  String get m273 => 'Pago pendiente';
+
+  @override
+  String get m274 => 'Nuevo';
+
+  @override
+  String get m275 => 'Confirmado';
 }

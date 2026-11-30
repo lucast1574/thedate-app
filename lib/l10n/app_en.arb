@@ -391,5 +391,9 @@
   "m268": "Current date",
   "m269": "Write a message",
   "m270": "Invitations sent",
-  "m271": "The new date notice is being prepared automatically."
+  "m271": "The new date notice is being prepared automatically.",
+  "m272": "Needs attention",
+  "m273": "Payment pending",
+  "m274": "New",
+  "m275": "Confirmed"
 }

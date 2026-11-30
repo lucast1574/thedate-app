@@ -577,6 +577,14 @@ String tr(String source, [Map<String, Object?> values = const {}]) {
       return strings.m270;
     case "El aviso de la nueva fecha se está preparando automáticamente.":
       return strings.m271;
+    case "Por atender":
+      return strings.m272;
+    case "Pago pendiente":
+      return strings.m273;
+    case "Nuevo":
+      return strings.m274;
+    case "Confirmado":
+      return strings.m275;
     default:
       return source;
   }

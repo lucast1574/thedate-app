@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../../data/messages_repository.dart';
 import '../../domain/message_models.dart';
@@ -12,6 +11,7 @@ import '../widgets/app_icon.dart';
 import '../widgets/brand.dart';
 import '../widgets/common.dart';
 import '../widgets/presentation.dart';
+import 'conversation_card.dart';
 import 'conversation_screen.dart';
 import 'message_campaign_screen.dart';
 import 'message_guest_picker.dart';
@@ -50,6 +50,8 @@ class _MessagesHomeState extends State<MessagesHome> {
   );
   late final search = TextEditingController(text: widget.initialQuery);
   List<GuestConversation>? conversations;
+  Map<String, int>? paidByGuest;
+  bool loadingPayments = false;
   String? error;
   bool loading = false;
   int filter = 0;
@@ -78,6 +80,7 @@ class _MessagesHomeState extends State<MessagesHome> {
   Future<void> load() async {
     if (loading) return;
     loading = true;
+    unawaited(loadPayments());
     try {
       final list = await api.conversations();
       if (!mounted) return;
@@ -94,6 +97,30 @@ class _MessagesHomeState extends State<MessagesHome> {
       }
     } finally {
       loading = false;
+    }
+  }
+
+  Future<void> loadPayments() async {
+    if (!widget.canPay || loadingPayments) return;
+    loadingPayments = true;
+    try {
+      final payments = await api.payments();
+      if (!mounted) return;
+      final totals = <String, int>{};
+      for (final payment in payments) {
+        totals.update(
+          payment.guestId,
+          (total) => total + payment.amountCents,
+          ifAbsent: () => payment.amountCents,
+        );
+      }
+      setState(() => paidByGuest = totals);
+    } catch (_) {
+      if (mounted && paidByGuest != null) {
+        setState(() => paidByGuest = null);
+      }
+    } finally {
+      loadingPayments = false;
     }
   }
 
@@ -158,6 +185,8 @@ class _MessagesHomeState extends State<MessagesHome> {
           (filter == 0 ||
               (item.receivedMessage && item.pending == (filter == 1)));
     }).toList();
+    final paymentTotals = paidByGuest;
+    final admission = widget.event.admission;
     final withConversation = (conversations ?? [])
         .map((item) => item.guestId)
         .toSet();
@@ -204,6 +233,7 @@ class _MessagesHomeState extends State<MessagesHome> {
                       onSelected: (value) {
                         FocusManager.instance.primaryFocus?.unfocus();
                         setState(() => section = value);
+                        if (value == 0) unawaited(loadPayments());
                       },
                     ),
                   ],
@@ -276,7 +306,7 @@ class _MessagesHomeState extends State<MessagesHome> {
                       children: [
                         for (final (index, label) in [
                           tr('Todas'),
-                          tr('Pendientes'),
+                          tr('Por atender'),
                           tr('Atendidas'),
                         ].indexed)
                           ChoiceChip(
@@ -327,76 +357,17 @@ class _MessagesHomeState extends State<MessagesHome> {
                   itemBuilder: (context, index) {
                     final entry = visible[index],
                         guest = guests[entry.guestId]!;
-                    final theme = Theme.of(context), colors = theme.colorScheme;
-                    return Material(
-                      color: entry.unread
-                          ? colors.surfaceContainerLow
-                          : colors.surface,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(wedding ? 5 : 14),
-                        side: BorderSide(color: colors.outlineVariant),
-                      ),
-                      clipBehavior: Clip.antiAlias,
-                      child: ListTile(
-                        onTap: () => open(guest, entry),
-                        minVerticalPadding: 12,
-                        leading: CircleAvatar(
-                          backgroundColor: colors.secondaryContainer,
-                          child: Text(
-                            guest.initials,
-                            style: TextStyle(
-                              color: colors.onSecondaryContainer,
-                            ),
-                          ),
-                        ),
-                        title: Text(
-                          guest.name,
-                          style: theme.textTheme.titleMedium,
-                        ),
-                        subtitle: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              entry.last.text.isEmpty
-                                  ? tr('Adjunto recibido')
-                                  : entry.last.text,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            if (entry.receivedMessage)
-                              Text(
-                                entry.pending
-                                    ? tr('Pendiente')
-                                    : tr('Atendido'),
-                                style: theme.textTheme.bodySmall,
-                              ),
-                          ],
-                        ),
-                        trailing: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            if (entry.last.createdAt case final DateTime time)
-                              Text(
-                                DateFormat.Md(
-                                  deviceLocale.languageCode,
-                                ).format(time.toLocal()),
-                                style: theme.textTheme.bodySmall,
-                              ),
-                            if (entry.unread)
-                              Padding(
-                                padding: const EdgeInsets.only(top: 6),
-                                child: Semantics(
-                                  label: tr('Sin leer'),
-                                  child: CircleAvatar(
-                                    radius: 4,
-                                    backgroundColor: colors.primary,
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
+                    return ConversationCard(
+                      guest: guest,
+                      conversation: entry,
+                      paymentDue:
+                          widget.canPay &&
+                          guest.confirmed &&
+                          admission != null &&
+                          paymentTotals != null &&
+                          admission.total(guest.partySeats) >
+                              (paymentTotals[guest.id] ?? 0),
+                      onTap: () => open(guest, entry),
                     );
                   },
                 ),

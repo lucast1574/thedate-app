@@ -888,4 +888,16 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get m271 =>
       'O aviso da nova data está sendo preparado automaticamente.';
+
+  @override
+  String get m272 => 'A tratar';
+
+  @override
+  String get m273 => 'Pagamento pendente';
+
+  @override
+  String get m274 => 'Novo';
+
+  @override
+  String get m275 => 'Confirmado';
 }
