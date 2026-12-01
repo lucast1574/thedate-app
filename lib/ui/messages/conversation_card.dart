@@ -72,7 +72,8 @@ class ConversationCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        if (conversation.last.createdAt case final DateTime time)
+                        if (conversation.last.createdAt
+                            case final DateTime time)
                           Text(
                             DateFormat.Md(
                               deviceLocale.languageCode,
